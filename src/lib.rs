@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-fcitx5 — fcitx5 input-method framework inspector.
 //!
 //! Reads fcitx5 config (~/.config/fcitx5, /etc/xdg/fcitx5):
