@@ -26,7 +26,9 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         "methods" | "list" => {
-            for m in lib::input_methods() { println!("{m}"); }
+            for m in lib::input_methods() {
+                println!("{m}");
+            }
             ExitCode::SUCCESS
         }
         "addons" => {
@@ -39,25 +41,32 @@ fn main() -> ExitCode {
         }
         "dirs" => {
             for d in lib::config_dirs() {
-                println!("{}{}", d.display(), if d.exists() { "" } else { " (absent)" });
+                println!(
+                    "{}{}",
+                    d.display(),
+                    if d.exists() { "" } else { " (absent)" }
+                );
             }
             ExitCode::SUCCESS
         }
-        "validate" => {
-            match lib::load_profile() {
-                Some((p, prof)) => {
-                    let v = lib::validate(&prof);
-                    if v.is_empty() {
-                        println!("{}: OK", p.display());
-                        ExitCode::SUCCESS
-                    } else {
-                        for w in &v { println!("WARN {w}"); }
-                        ExitCode::FAILURE
+        "validate" => match lib::load_profile() {
+            Some((p, prof)) => {
+                let v = lib::validate(&prof);
+                if v.is_empty() {
+                    println!("{}: OK", p.display());
+                    ExitCode::SUCCESS
+                } else {
+                    for w in &v {
+                        println!("WARN {w}");
                     }
+                    ExitCode::FAILURE
                 }
-                None => { println!("no fcitx5 profile found"); ExitCode::SUCCESS }
             }
-        }
+            None => {
+                println!("no fcitx5 profile found");
+                ExitCode::SUCCESS
+            }
+        },
         _ => {
             eprintln!("usage: sigmaos-im <status|methods|addons|dirs|validate>");
             ExitCode::from(2)

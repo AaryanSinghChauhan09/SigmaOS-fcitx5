@@ -29,7 +29,9 @@ pub fn parse_profile(text: &str) -> FcitxProfile {
     let mut section = String::new();
     for raw in text.lines() {
         let line = raw.trim();
-        if line.is_empty() || line.starts_with('#') || line.starts_with(';') { continue; }
+        if line.is_empty() || line.starts_with('#') || line.starts_with(';') {
+            continue;
+        }
         if line.starts_with('[') && line.ends_with(']') {
             section = line[1..line.len() - 1].to_string();
             continue;
@@ -40,7 +42,9 @@ pub fn parse_profile(text: &str) -> FcitxProfile {
                 if let Some((k, v)) = line.split_once('=') {
                     if k.trim() == "Name" {
                         let g: usize = rest.split('/').next().unwrap_or("0").parse().unwrap_or(0);
-                        while p.groups.len() <= g { p.groups.push(Vec::new()); }
+                        while p.groups.len() <= g {
+                            p.groups.push(Vec::new());
+                        }
                         p.groups[g].push(v.trim().to_string());
                     }
                 }
@@ -108,11 +112,14 @@ pub fn addon_files(dir: &Path) -> Vec<String> {
 /// Enabled addons from config file.
 pub fn enabled_addons(dir: &Path) -> Vec<String> {
     let p = dir.join("config");
-    let Ok(t) = std::fs::read_to_string(&p) else { return Vec::new() };
+    let Ok(t) = std::fs::read_to_string(&p) else {
+        return Vec::new();
+    };
     let cfg = parse_addons(&t);
     // fcitx5 config has "Enabled Addons" section? Actually addons listed under
     // [Groups/0] or via "Addon" keys. Fallback: list all addon conf files.
-    let mut out: Vec<String> = cfg.iter()
+    let mut out: Vec<String> = cfg
+        .iter()
         .filter(|(k, _)| k.starts_with("Addon") || k.contains("Enabled"))
         .map(|(k, v)| format!("{k}={v}"))
         .collect();
@@ -133,7 +140,9 @@ pub fn running() -> bool {
 
 /// Input methods in current profile order.
 pub fn input_methods() -> Vec<String> {
-    load_profile().map(|(_, p)| p.groups.into_iter().flatten().collect()).unwrap_or_default()
+    load_profile()
+        .map(|(_, p)| p.groups.into_iter().flatten().collect())
+        .unwrap_or_default()
 }
 
 /// Validate profile: groups non-empty, names look sane.
