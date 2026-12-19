@@ -1,6 +1,6 @@
 ---
 name: sigmaos-fcitx5-maintenance
-description: Maintain SigmaOS-fcitx5 (system): Fcitx5
+description: "Maintain SigmaOS-fcitx5 (system): Fcitx5"
 ---
 
 # SigmaOS-fcitx5 Maintenance & Parity Skill
