@@ -3,7 +3,7 @@ name = "SigmaOS-fcitx5"
 tier = 2
 stability = "beta"
 language = "rust"
-description = "Fcitx5"
+description = "SigmaOS-fcitx5 — Localization component for SigmaOS."
 upstream = []
 
 [contract]
