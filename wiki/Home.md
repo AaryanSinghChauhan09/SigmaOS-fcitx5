@@ -4,7 +4,7 @@ Fcitx5
 
 ## Overview
 
-`SigmaOS-fcitx5` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-fcitx5` — fcitx5 input-method framework inspector. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
