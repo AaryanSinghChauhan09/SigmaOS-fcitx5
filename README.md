@@ -1,6 +1,6 @@
 # SigmaOS-fcitx5
 
-- **Description:** Fcitx5
+- **Description:** SigmaOS-fcitx5 — Localization component for SigmaOS.
 - **Language:** rust · **Maturity:** Implemented
 - **Implementation:** Rust crate — 2 source file(s), ~277 non-empty LOC
 - **Tests:** `tests/` present
