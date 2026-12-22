@@ -4,7 +4,7 @@
 
 ## 1. Current Working Status
 
-- **Description:** Fcitx5
+- **Description:** fcitx5 input-method framework inspector
 - **Working State:** **Implemented & Tested**
 - **Component Metadata:** Name `SigmaOS-fcitx5` · Version `0.1.0` · Kind `localization` · Category `Localization`
 - **Declared Maturity:** `Implemented` | **Active Registry (`COMPONENTS-ACTIVE.toml`):** No
