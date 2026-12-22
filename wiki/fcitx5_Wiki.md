@@ -4,7 +4,7 @@ Fcitx5
 
 ## Component contract
 
-- **Provides:** component
+- **Provides:** `sigmaos-fcitx5`
 - **Maturity:** Implemented
 - **Language:** rust
 
